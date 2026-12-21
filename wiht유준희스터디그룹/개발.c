@@ -7,6 +7,6 @@ int parameter(int a, int b)
 int main(void)
 {
 	int c = parameter(1, 2);
-	printf("파라미터 함수 결과: %d\n", c);
+	printf("파라미터 함수의 결과: %d\n", c);
 	return 0;
 }
