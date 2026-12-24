@@ -55,9 +55,34 @@ void print_hex(const uint8_t* data, size_t len)
 
 	}
 	printf("\n");
-		
+
 }
-
-
-	
+static uint8_t rotl8(uint8_t x, int r)
+{
+	return (uint8_t)((x << r) | (x >> (8 - r)));
+}
+static uint8_t rotr8(uint8_t x, int r)
+{
+	return (uint8_t)((x >> r) | (x << (8 - r)));
+}
+void simple_encrypt(const uint8_t* in, uint8_t* out, size_t len, const uint8_t* key, size_t key_len)
+{
+	if (!in || !out || !key || key_len == 0)
+		return;
+	for (size_t i = 0; i < len; i++)
+	{
+		uint8_t mixed = in[i] ^ key[i % key_len];
+		out[i] = rotl8(mixed, 3);
+	}
+}
+void simple_decrypt(const uint8_t* in, uint8_t* out, size_t len, const uint8_t* key, size_t key_len)
+{
+	if (!in || !out || !key || key_len == 0)
+		return;
+	for (size_t i = 0; i < len; i++)
+	{
+		uint8_t unrotated = rotr8(in[i], 3);
+		out[i] = unrotated ^ key[i % key_len];
+	}
+}
 
